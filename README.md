@@ -14,6 +14,14 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Visit http://127.0.0.1:8000/. GitHub Pages should serve the root of `main`. The existing `.nojekyll` enables plain static hosting.
 
+## Visual interactions
+
+- Pure white page and navigation background.
+- Publication figures enlarge on pointer hover; clicking opens an accessible image dialog. Escape, the close button, and the backdrop dismiss it. Original image links remain usable without JavaScript.
+- First-author names use a blue italic serif treatment.
+- Education and research entries include locally hosted official institution marks. Sources are recorded in `assets/README.md`.
+- Motion respects the visitor’s reduced-motion preference.
+
 ## Content policy
 
 - List only papers with confirmed publication or acceptance. Mark accepted papers explicitly.
