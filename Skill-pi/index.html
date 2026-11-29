@@ -3,128 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Skill-π: Skill-Policy Co-Evolution for Self-Improving Multimodal Reasoning.">
-  <meta property="og:title" content="Skill-π: Skill-Policy Co-Evolution">
-  <meta property="og:description" content="Turning self-generated multimodal experience into reusable reasoning skills.">
+  <meta name="theme-color" content="#f5f5ef">
+  <meta name="description" content="Skill-π turns successful multimodal reasoning into reusable skills. Explore benchmark results, policy–library co-evolution, and skill-guided reasoning examples.">
+  <meta property="og:title" content="Skill-π · Experience becomes a skill">
+  <meta property="og:description" content="Skill-policy co-evolution for self-improving multimodal reasoning. Explore the method and its experimental evidence.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://miaopingyi.github.io/Skill-pi/assets/motivation.webp">
   <meta property="og:url" content="https://miaopingyi.github.io/Skill-pi/">
   <link rel="canonical" href="https://miaopingyi.github.io/Skill-pi/">
-  <title>Skill-π</title>
+  <title>Skill-π · Skill-Policy Co-Evolution</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8eb068e6a0">
+  <script src="data.js?v=b51134e2ed" defer></script>
+  <script src="app.js?v=5cb858a08d" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <nav class="top-navigation" aria-label="More research">
-    <details class="research-menu"><summary>More Research <span aria-hidden="true">⌄</span></summary><div class="research-dropdown"><a href="https://github.com/Miaopingyi" target="_blank" rel="noopener noreferrer">Miaopingyi on GitHub</a></div></details>
-  </nav>
+  <header class="site-header"><div class="nav-wrap">
+    <a class="wordmark" href="#main" aria-label="Skill pi home">Skill-<i>π</i><span class="wordmark-note">RESEARCH</span></a>
+    <nav aria-label="Main navigation"><a href="#results">Results</a><a href="#method">Method</a><a href="#examples">Examples</a><a href="#resources">Resources</a></nav>
+    <div class="nav-actions"><a class="button button-small button-outline" href="assets/skill-pi.pdf" target="_blank" rel="noopener">Paper</a><a class="button button-small button-primary" href="https://github.com/Miaopingyi/Skill-Pi" target="_blank" rel="noopener">GitHub</a><button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.1A8.7 8.7 0 0 1 10.9 3.5 8.8 8.8 0 1 0 20.5 13.1Z"/></svg></button></div>
+  </div></header>
   <main id="main">
-    <header class="publication-header">
-      <h1>Skill-<span class="pi">π</span></h1>
-      <h2 class="publication-subtitle">Skill-Policy Co-Evolution for Self-Improving Multimodal Reasoning</h2>
-      <div class="publication-authors">
-        <span>Pingyi Miao<sup>1</sup></span>,
-        <span>Xianlai Chen<sup>1</sup></span>,
-        <span>Yunbo Wang<sup>1,†</sup></span>,
-        <span>Yuxin Peng<sup>2</sup></span>
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow institution-line">Central South University <span>×</span> Peking University</p>
+        <h1 id="hero-title">Experience becomes <em>a skill.</em><br>Skills improve <em>the policy.</em></h1>
+        <p class="hero-subtitle">Skill-Policy Co-Evolution for Self-Improving Multimodal Reasoning</p>
+        <p class="hero-description">Turn recurring successes into reusable reasoning strategies. Transfer them to unresolved visual problems, then learn from the experience they recover.</p>
+        <div class="hero-authors"><a href="https://miaopingyi.github.io/">Pingyi Miao</a><span>Xianlai Chen</span><span>Yunbo Wang<sup>†</sup></span><span>Yuxin Peng</span></div>
+        <p class="author-note">† Corresponding author</p>
       </div>
-      <p class="publication-affiliations"><span><sup>1</sup> Central South University</span>, <span><sup>2</sup> Peking University</span></p>
-      <p class="correspondence">† Corresponding author: <span>Yunbo Wang</span></p>
-      <div class="publication-links"><a href="#method"><span aria-hidden="true">☷</span> Method</a><a href="#results"><span aria-hidden="true">▥</span> Results</a><a href="#examples"><span aria-hidden="true">▧</span> Examples</a></div>
-    </header>
-    <div class="teaser"><figure>
-      <button class="figure-link" data-image="assets/motivation.webp" data-kind="paper" data-alt="Figure 1. Sample-specific trajectories, unresolved problems, and evolutionary and data efficiency comparisons." aria-label="Enlarge motivation figure" title="Click to enlarge">
-        <img src="assets/motivation.webp" width="2795" height="1271" alt="Figure 1. Sample-specific trajectories, unresolved problems, and evolutionary and data efficiency comparisons.">
-      </button>
-      <figcaption><b>Overview of Skill-π.</b> Self-generated experience is abstracted into reusable reasoning skills, which guide exploration and evolve together with the policy.</figcaption>
-    </figure></div>
-
-    <section class="paper-section" id="abstract">
-      <h2>Abstract</h2>
-      <div class="content"><p>Post-training with explicit reasoning trajectories is important for enhancing the reasoning capabilities of Multimodal Large Language Models (MLLMs). However, obtaining high-quality reasoning trajectories typically requires costly human annotation or supervision from stronger external models. To reduce this cost, self-improvement paradigms have emerged, enabling models to generate, verify, and learn from their own reasoning experience. Despite their effectiveness, existing self-improvement methods remain largely trajectory-centric, repeatedly consuming sample-specific reasoning trajectories while leaving persistently unresolved samples with little contribution to subsequent improvement. In this work, we introduce Skill-π, a skill-policy co-evolution framework that turns self-generated multimodal experience into reusable reasoning skills and continuously expands their capability coverage. In Skill-π, a shared MLLM policy jointly performs skill selection, utilization, and evolution, with stage-specific credit assignment yielding learning signals according to the downstream consequences of each decision. The newly-recovered successful experience further improves the parametric policy and evolves the skill library, allowing reusable skills and the policy to improve iteratively across evolution rounds. Experiments show that Skill-π achieves up to 3× higher evolutionary efficiency and 2.7× greater data efficiency than existing self-improvement methods. Across diverse benchmarks spanning mathematical, chart/document, and general multimodal reasoning, Skill-π also achieves stronger performance against representative multimodal reasoning models.</p></div>
+      <aside class="hero-stats" aria-label="Research highlights"><div><strong>7</strong><span>multimodal benchmarks</span></div><div><strong>+7.2<span>pp</span></strong><span>7B gain over the base model</span></div><div><strong>10</strong><span>evolution rounds evaluated</span></div></aside>
+      <div class="hero-bottom"><p>One shared model. A persistent skill library.<br>Learning signals from what happens next.</p><a href="#results" class="text-link">Explore the evidence</a></div>
     </section>
 
-    <section class="paper-section" id="method">
-      <h2>Skill-π</h2>
-      <div class="content">
-        <h3>Overview</h3>
-        <p>Skill-π is a skill-policy co-evolution framework for self-improving multimodal reasoning. It preserves self-generated experience in both the parametric policy and a persistent library of reusable reasoning skills. Successful trajectories improve the policy, while recurring reasoning behaviors across related successes are abstracted into transferable strategies.</p>
-        <figure>
-      <button class="figure-link" data-image="assets/framework.webp" data-kind="paper" data-alt="Figure 2. Skill construction and selection, utilization, and skill-policy co-evolution with stage-specific credit." aria-label="Enlarge framework figure" title="Click to enlarge">
-        <img src="assets/framework.webp" width="3600" height="1964" loading="lazy" alt="Figure 2. Skill construction and selection, utilization, and skill-policy co-evolution with stage-specific credit.">
-      </button>
-      <figcaption><b>Skill-π framework.</b> Cross-sample skill construction, multi-branch reasoning, and stage-specific credit connect skill reuse with policy improvement.</figcaption>
-    </figure>
-        <h3>Skill Construction and Reuse</h3>
-        <p>Verified successful samples are grouped by visual-state compatibility and question similarity. Recurring reasoning strategies are consolidated into skills. For a new sample, the shared policy retrieves compatible skills, selects distinct strategies, and generates multiple reasoning trajectories under each selected skill. Verified successes provide new experience for subsequent improvement.</p>
-        <h3>Stage-Specific Credit Assignment</h3>
-        <p>Skill selection receives credit from downstream outcomes across skill branches. Utilization receives credit by comparing trajectories within the same branch. Evolution proposals receive delayed credit through subsequent reuse of the constructed skills. Stage-masked GRPO applies each learning signal to the corresponding decision stage, allowing the policy and skill library to improve together.</p>
+    <section class="results-section container section" id="results" aria-labelledby="results-title">
+      <div class="section-heading"><div><p class="eyebrow">Experimental evidence</p><h2 id="results-title">A closer look at the gains.</h2></div><p>Explore benchmark scores and the controls<br>behind policy–library co-evolution.</p></div>
+      <div class="tabs primary-tabs" role="tablist" aria-label="Experiment view">
+        <button id="tab-benchmarks" role="tab" aria-selected="true" aria-controls="results-panel" data-result="benchmarks" tabindex="0">Benchmark scores</button>
+        <button id="tab-controls" role="tab" aria-selected="false" aria-controls="results-panel" data-result="controls" tabindex="-1">Training &amp; retrieval</button>
+        <button id="tab-updates" role="tab" aria-selected="false" aria-controls="results-panel" data-result="updates" tabindex="-1">Policy &amp; library</button>
+        <button id="tab-algorithms" role="tab" aria-selected="false" aria-controls="results-panel" data-result="algorithms" tabindex="-1">RL algorithms</button>
       </div>
+      <div id="results-panel" role="tabpanel" aria-labelledby="tab-benchmarks" tabindex="0">
+        <div class="results-toolbar"><div><h3 id="result-title">Stronger multimodal reasoning</h3><p id="result-description">Compare the same model family across seven visual reasoning benchmarks.</p></div><div id="result-options" class="segmented" aria-label="Comparison settings"></div></div>
+        <div class="result-grid"><div class="chart-panel"><div class="chart-heading"><div><p class="eyebrow">Seven-benchmark average</p><h4 id="chart-title">Qwen2.5-VL · 7B</h4></div><span class="chart-unit">Accuracy (%)</span></div><div id="bar-chart" class="bar-chart" role="img" aria-label="Average accuracy comparison"></div><div class="chart-insight" id="chart-insight"></div></div><aside class="result-reading"><span class="reading-label">What to look for</span><h3 id="reading-title"></h3><p id="reading-body"></p><div id="reading-detail" class="reading-detail"></div><a class="text-link" href="assets/skill-pi.pdf" target="_blank" rel="noopener">Read the experimental setup</a></aside></div>
+        <div class="table-heading"><h4 id="table-title">Benchmark breakdown</h4></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Experimental results table"><table id="results-table"></table></div>
+        <p class="data-note">Scores are percentages; Avg. is the unweighted mean across the seven benchmarks. Values follow the Skill-π manuscript.</p>
+      </div>
+      <noscript><p>Enable JavaScript to explore the result views, or <a href="assets/skill-pi.pdf">read the tables in the paper</a>.</p></noscript>
     </section>
 
-    <section class="paper-section" id="results">
-      <h2>Experiment Results</h2>
-      <div class="content">
-        <h3>Main Results</h3>
-        <p>We evaluate Skill-π-7B and Skill-π-8B, based on Qwen2.5-VL-7B and Qwen3-VL-8B, across mathematical, chart/document, and general multimodal reasoning benchmarks.</p>
-        <figure>
-      <button class="figure-link" data-image="assets/main-results-table.webp" data-kind="paper" data-alt="Table 2. Accuracy of multimodal models on MathVerse, MathVision, MathVista, WeMath, HallBench, ChartQA and MMMU." aria-label="Enlarge main results table" title="Click to enlarge">
-        <img src="assets/main-results-table.webp" width="2321" height="1429" loading="lazy" alt="Table 2. Accuracy of multimodal models on MathVerse, MathVision, MathVista, WeMath, HallBench, ChartQA and MMMU.">
-      </button>
-      <figcaption>Comparison with general and reasoning MLLMs across seven multimodal reasoning benchmarks.</figcaption>
-    </figure>
-        <p>Skill-π-7B improves average accuracy from 58.3 to 65.5, a gain of 7.2 percentage points over the base model. Skill-π-8B improves the average from 70.3 to 75.4, a gain of 5.1 points. Improvements extend across all seven benchmarks.</p>
-        <h3>Comparison with Self-Improvement Methods</h3>
-        <p>For a controlled comparison with self-improvement methods, we use the SFT-only variant, Skill-π-SFT, under the same Qwen2.5-VL backbones and training protocol.</p>
-        <figure>
-      <button class="figure-link" data-image="assets/self-improvement-table.webp" data-kind="paper" data-alt="Table 1. SFT-only self-improvement comparison with Qwen2.5-VL 3B and 7B on SLAKE, VQA-RAD and Geometry3K." aria-label="Enlarge self-improvement table" title="Click to enlarge">
-        <img src="assets/self-improvement-table.webp" width="2321" height="1773" loading="lazy" alt="Table 1. SFT-only self-improvement comparison with Qwen2.5-VL 3B and 7B on SLAKE, VQA-RAD and Geometry3K.">
-      </button>
-      <figcaption>Comparison with self-improvement methods. Skill-π-SFT is the SFT-only variant without subsequent RL optimization.</figcaption>
-    </figure>
-        <h3>Iterative Self-Improvement</h3>
-        <figure>
-      <button class="figure-link" data-image="assets/iterations-table.webp" data-kind="paper" data-alt="Table 3. Average accuracy: base 58.3, cold-start 60.1, iteration 1 62.0, iteration 2 63.8, iteration 3 65.5." aria-label="Enlarge iteration results table" title="Click to enlarge">
-        <img src="assets/iterations-table.webp" width="2321" height="490" loading="lazy" alt="Table 3. Average accuracy: base 58.3, cold-start 60.1, iteration 1 62.0, iteration 2 63.8, iteration 3 65.5.">
-      </button>
-      <figcaption>Performance across three self-improvement iterations based on Qwen2.5-VL-7B.</figcaption>
-    </figure>
-        <p>The 7B model improves on every benchmark across three co-evolution rounds. Average accuracy increases from 60.1 after cold-start initialization to 62.0, 63.8, and 65.5, yielding a cumulative gain of 5.4 percentage points.</p>
-      </div>
+    <section class="method-section section" id="method" aria-labelledby="method-title"><div class="container">
+      <div class="section-heading"><div><p class="eyebrow">The learning loop</p><h2 id="method-title">Give experience a longer life.</h2></div><p>A skill captures a reusable strategy<br>across related successful instances.</p></div>
+      <div class="method-intro"><p>Successful trajectories train the policy. Recurring reasoning patterns also become explicit skills: strategies that persist across rounds and help recover new successful experience.</p><button class="text-link image-trigger" data-image="assets/motivation.webp" data-alt="Motivation for reusable skill memory and the SFT-only efficiency comparison.">View the motivation</button></div>
+      <div class="workflow"><div class="workflow-tabs" role="tablist" aria-label="Learning stage" aria-orientation="vertical">
+        <button id="stage-select" role="tab" aria-selected="true" aria-controls="stage-panel" data-stage="select" tabindex="0"><span class="stage-symbol">S</span><span><strong>Select</strong><small>Which strategy fits this question?</small></span></button>
+        <button id="stage-utilize" role="tab" aria-selected="false" aria-controls="stage-panel" data-stage="utilize" tabindex="-1"><span class="stage-symbol">U</span><span><strong>Utilize</strong><small>Reason with the selected skill.</small></span></button>
+        <button id="stage-evolve" role="tab" aria-selected="false" aria-controls="stage-panel" data-stage="evolve" tabindex="-1"><span class="stage-symbol">E</span><span><strong>Evolve</strong><small>Let later reuse evaluate the skill.</small></span></button>
+      </div><div id="stage-panel" class="stage-panel" role="tabpanel" aria-labelledby="stage-select" tabindex="0"></div></div>
+      <figure class="framework-figure"><button class="image-trigger" data-image="assets/framework.webp" data-alt="Skill-π framework: cross-sample skill construction, selection, utilization and policy–library evolution."><img src="assets/framework.webp" width="3600" height="1964" loading="lazy" alt="The full Skill-π workflow, connecting skill construction and reuse to policy and library updates."></button><figcaption>The complete framework. One shared MLLM learns selection, utilization, and evolution with stage-specific credit. Click to inspect.</figcaption></figure>
+    </div></section>
+
+    <section class="training-section container section" id="training" aria-labelledby="training-title">
+      <div class="section-heading"><div><p class="eyebrow">Beyond the initial schedule</p><h2 id="training-title">Keep learning. Keep refining.</h2></div><p>Inspect longer evolution and<br>more training within each iteration.</p></div>
+      <div class="training-layout"><div class="training-explanation"><div class="segmented" role="group" aria-label="Training experiment"><button data-training="rounds" aria-pressed="true">Evolution rounds</button><button data-training="steps" aria-pressed="false">Training steps</button></div><h3 id="training-headline"></h3><p id="training-copy"></p><div id="training-controls" class="training-controls"></div><div class="training-summary" id="training-summary"></div></div><div class="line-chart-panel"><div class="line-chart-label"><h4 id="line-title"></h4><span id="line-unit"></span></div><div id="line-chart"></div><p id="line-note" class="data-note"></p></div></div>
+      <details class="source-details"><summary>See the recorded values</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Extended training values"><table id="training-table"></table></div></details>
     </section>
 
-    <section class="paper-section" id="examples">
-      <h2>Case Study Examples</h2>
-      <div class="content">
-        <p>The following examples illustrate how retrieved skills supply the reasoning operation needed to turn perceived evidence into a consistent answer. Responses are condensed from the qualitative examples.</p>
-        <h3>Reference-Level Comparison</h3>
-        <div class="case-image"><figure>
-      <button class="figure-link" data-image="assets/elevation.webp" data-alt="Underground lake at minus 350 feet and mountain peak at 325 feet." aria-label="Enlarge elevation example" title="Click to enlarge">
-        <img src="assets/elevation.webp" width="258" height="94" loading="lazy" alt="Underground lake at minus 350 feet and mountain peak at 325 feet.">
-      </button>
-      <figcaption>Original input: elevations of the two endpoints.</figcaption>
-    </figure></div>
-        <p><b>Question.</b> Which endpoint is farther from sea level?</p>
-        <p><b>Selected skill.</b> Compare absolute distances from the reference level. Identify the two elevations, calculate their absolute values, and compare the resulting distances.</p>
-        <p><b>Base-model response.</b> Selects the mountain peak because its elevation is positive.</p>
-        <p><b>Skill-assisted response.</b> |−350| = 350 &gt; |325| = 325. The underground lake is farther from sea level.</p>
-        <h3>Reflection Geometry</h3>
-        <div class="case-image"><figure>
-      <button class="figure-link" data-image="assets/geometry.webp" data-alt="Point P and its reflections P1 and P2 across OA and OB. The segment P1P2 meets the sides at M and N." aria-label="Enlarge geometry example" title="Click to enlarge">
-        <img src="assets/geometry.webp" width="130" height="140" loading="lazy" alt="Point P and its reflections P1 and P2 across OA and OB. The segment P1P2 meets the sides at M and N.">
-      </button>
-      <figcaption>Original input: reflection geometry.</figcaption>
-    </figure></div>
-        <p><b>Question.</b> P₁ and P₂ are reflections of P across OA and OB. The segment P₁P₂ meets OA at M and OB at N. If P₁P₂ = 6 cm, what is the perimeter of △PMN?</p>
-        <p><b>Selected skill.</b> Convert reflection symmetry into equal-length constraints: PM = P₁M and PN = P₂N.</p>
-        <p><b>Base-model response.</b> Interprets symmetry as implying half of P₁P₂ and answers 3 cm.</p>
-        <p><b>Skill-assisted response.</b> PM + MN + PN = P₁M + MN + NP₂ = P₁P₂ = 6 cm.</p>
-      </div>
+    <section class="examples-section section" id="examples" aria-labelledby="examples-title"><div class="container">
+      <div class="section-heading"><div><p class="eyebrow">Reasoning in practice</p><h2 id="examples-title">A skill changes the next attempt.</h2></div><p>Three examples of turning visual evidence<br>into the right reasoning operation.</p></div>
+      <div class="tabs case-tabs" role="tablist" aria-label="Reasoning example"><button id="case-elevation" role="tab" data-case="elevation" aria-selected="true" aria-controls="case-panel" tabindex="0">Chart &amp; document</button><button id="case-geometry" role="tab" data-case="geometry" aria-selected="false" aria-controls="case-panel" tabindex="-1">Geometry</button><button id="case-medical" role="tab" data-case="medical" aria-selected="false" aria-controls="case-panel" tabindex="-1">Medical anatomy</button></div>
+      <div id="case-panel" class="case-panel" role="tabpanel" aria-labelledby="case-elevation" tabindex="0"></div><p class="data-note">Examples and condensed responses are taken from the paper’s case studies.</p>
+    </div></section>
+
+    <section class="resources-section container section" id="resources" aria-labelledby="resources-title">
+      <div class="section-heading"><div><p class="eyebrow">Read &amp; build</p><h2 id="resources-title">Explore Skill-π.</h2></div><div class="resource-actions"><a class="button button-primary" href="assets/skill-pi.pdf" target="_blank" rel="noopener">Read the paper</a><a class="button button-outline" href="https://github.com/Miaopingyi/Skill-Pi" target="_blank" rel="noopener">GitHub repository</a></div></div>
+      <details class="abstract-details"><summary>Abstract</summary><p>Post-training with explicit reasoning trajectories is important for enhancing the reasoning capabilities of Multimodal Large Language Models (MLLMs). However, obtaining high-quality reasoning trajectories typically requires costly human annotation or supervision from stronger external models. To reduce this cost, self-improvement paradigms have emerged, enabling models to generate, verify, and learn from their own reasoning experience. Despite their effectiveness, existing self-improvement methods remain largely trajectory-centric, repeatedly consuming sample-specific reasoning trajectories while leaving persistently unresolved samples with little contribution to subsequent improvement. In this work, we introduce Skill-π, a skill-policy co-evolution framework that turns self-generated multimodal experience into reusable reasoning skills and continuously expands their capability coverage. In Skill-π, a shared MLLM policy jointly performs skill selection, utilization, and evolution, with stage-specific credit assignment yielding learning signals according to the downstream consequences of each decision. The newly-recovered successful experience further improves the parametric policy and evolves the skill library, allowing reusable skills and the policy to improve iteratively across evolution rounds. Experiments show that Skill-π achieves up to 3× higher evolutionary efficiency and 2.7× greater data efficiency than existing self-improvement methods. Across diverse benchmarks spanning mathematical, chart/document, and general multimodal reasoning, Skill-π also achieves stronger performance against representative multimodal reasoning models.</p><p class="data-note">The efficiency ratios refer to the SFT-only comparison: evolution rounds to matched performance and retained training trajectories per round.</p></details>
+      <div class="citation-heading"><h3>Cite this work</h3><button class="quiet-button" id="copy-citation">Copy BibTeX</button><span id="copy-status" role="status"></span></div>
+      <pre class="citation" id="citation">@misc{miao2026skillpi,
+  title = {Skill-{$\pi$}: Skill-Policy Co-Evolution for
+           Self-Improving Multimodal Reasoning},
+  author = {Pingyi Miao and Xianlai Chen and
+            Yunbo Wang and Yuxin Peng},
+  year = {2026},
+  url = {https://miaopingyi.github.io/Skill-pi/}
+}</pre>
     </section>
   </main>
-  <dialog id="image-dialog" aria-label="Enlarged paper image"><button class="dialog-close" aria-label="Close enlarged image">×</button><img id="dialog-image" alt=""></dialog>
+  <footer class="site-footer container"><a class="wordmark" href="#main">Skill-<i>π</i></a><p>Skill-policy co-evolution for multimodal reasoning.</p><a href="https://miaopingyi.github.io/">More research by Pingyi Miao</a></footer>
+  <dialog id="image-dialog" aria-labelledby="image-caption"><div class="dialog-toolbar"><p id="image-caption"></p><a id="original-image" class="text-link" href="assets/framework.webp" target="_blank" rel="noopener">Open original</a><button class="dialog-close" aria-label="Close image">×</button></div><img id="dialog-image" alt=""></dialog>
+  <div class="sr-only" id="view-status" role="status" aria-live="polite"></div>
 </body>
 </html>
