@@ -15,3 +15,13 @@ html[data-theme=dark]{--bg:#161c18;--surface:#1f2821;--ink:#edf0e5;--muted:#abb5
 
 /* Row headings share the body type scale and highlight of their row. */
 tbody th{font:inherit;color:inherit;background:var(--bg)!important}tr.emphasis th{background:var(--soft)!important;color:var(--accent);font-weight:600}.dialog-toolbar .text-link{font-size:.75rem;white-space:nowrap;margin-left:auto}.dialog-close{margin-left:0}
+
+/* Center the paper, code, and model links as a single resource row. */
+.resource-actions{width:100%;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.resource-actions .button{gap:8px}
+.resource-actions svg{width:18px;height:18px;flex-shrink:0;fill:currentColor}
+.resource-actions .paper-icon{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hero-resource-actions{grid-column:1/-1;margin-top:28px}
+.resources-section>.resource-actions{margin:0 0 34px}
+@media(max-width:560px){.resource-actions{gap:8px}.hero-resource-actions{margin-top:26px}.resource-actions .button{padding:10px 12px}.resources-section>.resource-actions{margin:0 0 26px}}
+@media(max-width:560px){.resource-actions{gap:6px}.resource-actions .button{font-size:.75rem;padding:10px 7px;gap:6px}.resource-actions svg{width:14px;height:14px}}
