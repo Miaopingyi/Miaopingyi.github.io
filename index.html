@@ -62,20 +62,24 @@ h3{font-size:16px;line-height:1.4}
 .pub-title{margin:6px 0}
 .pub-title a,.institution-copy strong a,.entry-heading a{color:var(--ink)}
 .pub-title a:hover{color:var(--accent)}
-.authors,.pub-summary,.institution-copy,.experience-copy,.service-list{font-size:14px}
+.authors,.pub-summary,.institution-copy,.experience-copy{font-size:14px}
 .first-author{text-decoration:underline;text-underline-offset:3px}
-.pub-summary,.honor-list p,.service-intro{color:var(--muted);margin:5px 0}
+.pub-summary,.honor-list p{color:var(--muted);margin:5px 0}
 details[open]{width:100%}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#faf9f6;padding:12px}
-.education-row,.entry-heading,.service-list li,.footer{display:flex;justify-content:space-between;gap:12px}
+.education-row,.entry-heading,.footer{display:flex;justify-content:space-between;gap:12px}
 .education-row,.experience-entry{margin-top:20px}
 .institution,.experience-entry{display:flex;gap:18px}
 .institution-logo img{object-fit:contain}
 .institution-copy strong{font-size:16px}
 .education-row>span,.entry-heading span{white-space:nowrap;color:var(--muted);font-size:13px}
 .experience-copy{flex:1}
-.experience-copy p,.institution-copy p,.service-list li{margin:4px 0}
-.service-list strong{white-space:nowrap}
+.experience-copy p,.institution-copy p{margin:4px 0}
+.service-groups{display:grid;grid-template-columns:auto 1fr;gap:12px 26px;margin:0}
+.service-groups dt{font-weight:bold}
+.service-groups dd{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0}
+.service-groups strong{color:var(--accent)}
+@media(max-width:740px){.service-groups{grid-template-columns:1fr;gap:5px}.service-groups dd{margin-bottom:10px}}
 .contact{text-align:center;padding:42px 5% 130px;background:linear-gradient(white,#fff6e4)}
 .contact .section-title{justify-content:center}
 .contact-link{display:inline-block;margin-top:12px;font-weight:600}
@@ -158,7 +162,12 @@ body:has(.figure-dialog[open]){overflow:hidden}
 </section>
 <section class="section" id="service">
 <h2 class="section-title"><span class="section-icon" aria-hidden="true">📖</span>Academic service</h2>
-<p class="service-intro">Program committee member / reviewer:</p><ul class="service-list"><li><span>AAAI Conference on Artificial Intelligence</span><strong>AAAI 2027</strong></li><li><span>International Conference on Learning Representations</span><strong>ICLR 2027</strong></li></ul>
+<dl class="service-groups">
+  <dt>Reviewer awards</dt>
+  <dd><strong>ICML 2026 Silver Reviewer</strong><strong>NeurIPS 2026 Top Reviewer</strong></dd>
+  <dt>Conference reviewer</dt>
+  <dd><span>AAAI 2027</span><span>ACM MM 2026</span><span>ICLR 2027</span><span>CVPR 2027</span></dd>
+</dl>
 </section>
 </main>
 <section class="contact" id="contact"><h2 class="section-title"><span class="section-icon" aria-hidden="true">✉️</span>Get in touch</h2><p>I welcome conversations about vision-language learning and multimodal intelligence.</p><a class="contact-link" href="mailto:miaopingyi@csu.edu.cn">miaopingyi@csu.edu.cn <span aria-hidden="true">↗</span></a></section>
